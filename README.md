@@ -30,4 +30,4 @@ print(batch["video_features"].shape)
 
 ## Code Release
 
-The complete code will be updated in a future release.
+A more detailed and complete implementation will be released in a future update.
