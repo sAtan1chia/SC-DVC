@@ -28,11 +28,6 @@ print(batch["video_features"].shape)
 
 `focus` accepts `action`, `scene`, or `subject`; `granularity` accepts `summary` or `detailed`.
 
-## Tools
-
-- `bash tools/check_inputs.sh <annotations.json> <clip_features.pth>` checks the input files and validates the annotation JSON when `jq` is installed.
-- `bash tools/inspect_runtime.sh` reports Python, PyTorch, CUDA, and GPU information.
-
 ## Code Release
 
 A more detailed and complete implementation will be released in a future update.
