@@ -1,0 +1,29 @@
+input:
+  visual_features: "pre-extracted CLIP ViT-L/14"
+  feature_dim: 768
+  sampling_fps: 1
+  temporal_positions: 200
+  loader_resample_mode: nearest
+
+training:
+  optimizer: Adam
+  initial_learning_rate: 0.0001
+  epochs: 36
+
+queries:
+  youcook2:
+    perception: 100
+    reasoning: 100
+  activitynet_captions:
+    reported_count: 5
+    unresolved_scope: "The paper does not state whether 5 is total or per track."
+
+temporal_topology:
+  max_pool_kernel: 9
+  peak_exponent_gamma_p: 2.0
+  threshold_tau: 0.5
+  sigmoid_temperature_epsilon: 0.1
+
+condition_separation:
+  triplet_margin: 0.3
+  margin_status: "Inferred from the strongest average ablation row; verify against the final supplement/config."
