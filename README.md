@@ -1,6 +1,6 @@
 # SC-DVC Reference Implementation
 
-Core implementation of the SC-DVC method, with a minimal SC-YouCook2 data and feature entry point.
+This repository provides the core SC-DVC implementation and an example interface for loading SC-YouCook2 annotations and features.
 
 ## SC-Captions Dataset
 
@@ -8,8 +8,26 @@ The dataset is available through Google Drive:
 
 [Download SC-Captions](https://drive.google.com/drive/folders/1KBkz1wI4DjUAoZ-aiYaGgug1Dqu0mBoI)
 
-## Code Release
+## SC-YouCook2 Interface Example
 
-This repository currently provides the core implementation.
+```python
+from models.sc_dvc import make_sc_youcook2_loader
+
+loader = make_sc_youcook2_loader(
+    annotation_json="path/to/train.json",
+    clip_feature_file="path/to/clipvitl14.pth",
+    focus="scene",
+    granularity="detailed",
+    batch_size=2,
+    shuffle=False,
+)
+
+batch = next(iter(loader))
+print(batch["video_features"].shape)
+```
+
+`focus` accepts `action`, `scene`, or `subject`; `granularity` accepts `summary` or `detailed`.
+
+## Code Release
 
 The complete code will be updated in a future release.
